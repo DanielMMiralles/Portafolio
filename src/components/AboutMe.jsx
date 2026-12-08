@@ -65,7 +65,7 @@ const AboutMe = () => {
                 Como Ingeniero de Sistemas y Arquitecto de Software, mi enfoque es construir sistemas confiables y escalables que resuelvan problemas reales de negocio sin añadir complejidad innecesaria.
               </p>
               <p>
-                Cuento con más de 3 años de experiencia respetando los fundamentos de la ingeniería —estado predecible, integridad de datos y alta disponibilidad— mientras integro de forma pragmática estándares modernos como agentes de IA y Model Context Protocol (MCP).
+                Cuento con más de 3 años de experiencia aplicando fundamentos sólidos de ingeniería, como estado predecible, integridad de datos y alta disponibilidad, junto con estándares modernos de agentes de IA y Model Context Protocol (MCP).
               </p>
             </div>
 
@@ -77,7 +77,7 @@ const AboutMe = () => {
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                 <GraduationCap size={16} color="var(--amber)" />
-                <span style={{ fontSize: '0.9rem', color: 'var(--text-secondary)' }}>USM — Ingeniería de Sistemas</span>
+                <span style={{ fontSize: '0.9rem', color: 'var(--text-secondary)' }}>USM · Ingeniería de Sistemas</span>
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                 <Globe size={16} color="var(--amber)" />

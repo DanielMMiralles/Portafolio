@@ -1,5 +1,5 @@
-import React, { useState, useEffect } from 'react';
-import { Menu, X, FileText, ArrowUpRight } from 'lucide-react';
+import React, { useState, useEffect, useRef } from 'react';
+import { Menu, X, FileText, ArrowUpRight, ChevronDown } from 'lucide-react';
 
 const NAV_LINKS = [
   { label: 'Sobre Mí', href: '#about' },
@@ -9,14 +9,36 @@ const NAV_LINKS = [
   { label: 'Contacto', href: '#contact' },
 ];
 
+const CV_ES_URL = `${import.meta.env.BASE_URL}Daniel_Mata_CV_ES.pdf`;
+const CV_EN_URL = `${import.meta.env.BASE_URL}Daniel_Mata_CV_EN.pdf`;
+
 const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [cvMenuOpen, setCvMenuOpen] = useState(false);
+  const cvMenuRef = useRef(null);
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 20);
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  useEffect(() => {
+    const handleClickOutside = (event) => {
+      if (cvMenuRef.current && !cvMenuRef.current.contains(event.target)) {
+        setCvMenuOpen(false);
+      }
+    };
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') setCvMenuOpen(false);
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
   }, []);
 
   return (
@@ -75,17 +97,70 @@ const Navbar = () => {
             ))}
           </nav>
 
-          <a
-            href="https://drive.google.com/file/d/18qr2iQbVwR6aHBbOYjvMctdb8Dygegxk/view?usp=sharing"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn-outline"
-            style={{ padding: '0.4rem 0.9rem', fontSize: '0.8rem' }}
-          >
-            <FileText size={14} />
-            <span>CV</span>
-            <ArrowUpRight size={12} />
-          </a>
+          <div ref={cvMenuRef} style={{ position: 'relative' }}>
+            <button
+              type="button"
+              onClick={() => setCvMenuOpen((prev) => !prev)}
+              className="btn-outline"
+              aria-expanded={cvMenuOpen}
+              aria-haspopup="menu"
+              style={{ padding: '0.4rem 0.9rem', fontSize: '0.8rem', cursor: 'pointer' }}
+            >
+              <FileText size={14} />
+              <span>CV</span>
+              <ChevronDown
+                size={13}
+                style={{
+                  transform: cvMenuOpen ? 'rotate(180deg)' : 'rotate(0deg)',
+                  transition: 'transform 0.2s ease',
+                }}
+              />
+            </button>
+
+            {cvMenuOpen && (
+              <div
+                role="menu"
+                style={{
+                  position: 'absolute',
+                  top: 'calc(100% + 8px)',
+                  right: 0,
+                  minWidth: '185px',
+                  background: 'var(--bg-card)',
+                  border: '1px solid var(--border-subtle)',
+                  borderRadius: '10px',
+                  padding: '6px',
+                  boxShadow: '0 14px 36px rgba(0, 0, 0, 0.45)',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: '4px',
+                  zIndex: 60,
+                }}
+              >
+                <a
+                  href={CV_ES_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  role="menuitem"
+                  onClick={() => setCvMenuOpen(false)}
+                  className="cv-menu-item"
+                >
+                  <span>CV en Español (PDF)</span>
+                  <ArrowUpRight size={13} />
+                </a>
+                <a
+                  href={CV_EN_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  role="menuitem"
+                  onClick={() => setCvMenuOpen(false)}
+                  className="cv-menu-item"
+                >
+                  <span>CV in English (PDF)</span>
+                  <ArrowUpRight size={13} />
+                </a>
+              </div>
+            )}
+          </div>
         </div>
 
         {/* Mobile Toggle */}
@@ -113,21 +188,51 @@ const Navbar = () => {
                 {link.label}
               </a>
             ))}
-            <a
-              href="https://drive.google.com/file/d/18qr2iQbVwR6aHBbOYjvMctdb8Dygegxk/view?usp=sharing"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-amber"
-              style={{ justifyContent: 'center', marginTop: '0.5rem' }}
-            >
-              <FileText size={16} />
-              Visualizar CV
-            </a>
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.75rem', marginTop: '0.5rem' }}>
+              <a
+                href={CV_ES_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setMobileOpen(false)}
+                className="btn-amber"
+                style={{ justifyContent: 'center', fontSize: '0.85rem' }}
+              >
+                <FileText size={15} />
+                CV (Español)
+              </a>
+              <a
+                href={CV_EN_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setMobileOpen(false)}
+                className="btn-outline"
+                style={{ justifyContent: 'center', fontSize: '0.85rem' }}
+              >
+                <FileText size={15} />
+                CV (English)
+              </a>
+            </div>
           </nav>
         </div>
       )}
 
       <style>{`
+        .cv-menu-item {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 10px;
+          padding: 0.5rem 0.7rem;
+          border-radius: 7px;
+          font-size: 0.8rem;
+          font-weight: 500;
+          color: var(--text-secondary);
+          transition: background-color 0.18s ease, color 0.18s ease;
+        }
+        .cv-menu-item:hover {
+          background-color: rgba(245, 158, 11, 0.12);
+          color: var(--amber);
+        }
         @media (max-width: 768px) {
           .desktop-nav { display: none !important; }
           .mobile-toggle { display: block !important; }
