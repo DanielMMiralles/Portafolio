@@ -48,6 +48,15 @@ const SOCIAL_LINKS = [
 ];
 
 const HeroSection = () => {
+  const scrollToSection = (e, selector) => {
+    const target = document.querySelector(selector);
+    if (target) {
+      e.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      window.history.replaceState(null, '', selector);
+    }
+  };
+
   return (
     <section id="top" style={{ paddingTop: '8rem', paddingBottom: '2.5rem' }}>
       <div className="container">
@@ -101,6 +110,7 @@ const HeroSection = () => {
           >
             <motion.a
               href="#projects"
+              onClick={(e) => scrollToSection(e, '#projects')}
               className="btn-amber"
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
@@ -111,6 +121,7 @@ const HeroSection = () => {
 
             <motion.a
               href="#contact"
+              onClick={(e) => scrollToSection(e, '#contact')}
               className="btn-outline"
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}

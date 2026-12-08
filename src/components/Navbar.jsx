@@ -18,6 +18,18 @@ const Navbar = () => {
   const [cvMenuOpen, setCvMenuOpen] = useState(false);
   const cvMenuRef = useRef(null);
 
+  const handleNavClick = (e, href) => {
+    if (!href.startsWith('#')) return;
+    const target = document.querySelector(href);
+    if (target) {
+      e.preventDefault();
+      setMobileOpen(false);
+      setCvMenuOpen(false);
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      window.history.replaceState(null, '', href);
+    }
+  };
+
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 20);
     window.addEventListener('scroll', handleScroll, { passive: true });
@@ -57,7 +69,7 @@ const Navbar = () => {
     >
       <div className="container" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', height: '68px' }}>
         {/* Brand: D4MM Monogram + Full Name */}
-        <a href="#top" style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+        <a href="#top" onClick={(e) => handleNavClick(e, '#top')} style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
           <div
             style={{
               fontFamily: 'var(--font-mono)',
@@ -89,6 +101,7 @@ const Navbar = () => {
               <a
                 key={link.label}
                 href={link.href}
+                onClick={(e) => handleNavClick(e, link.href)}
                 className="link-amber"
                 style={{ fontSize: '0.875rem', fontWeight: 500, color: 'var(--text-secondary)' }}
               >
@@ -182,7 +195,7 @@ const Navbar = () => {
               <a
                 key={link.label}
                 href={link.href}
-                onClick={() => setMobileOpen(false)}
+                onClick={(e) => handleNavClick(e, link.href)}
                 style={{ fontSize: '1.05rem', fontWeight: 500, color: 'var(--text-secondary)' }}
               >
                 {link.label}
